@@ -116,5 +116,8 @@ func crNameForRemote(nextHop net.IP) string {
 	s := nextHop.String()
 	s = strings.ReplaceAll(s, ".", "-")
 	s = strings.ReplaceAll(s, ":", "-")
+	if strings.HasSuffix(s, "-") {
+		s += "0"
+	}
 	return "c2cc-" + s
 }
